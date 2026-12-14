@@ -17,7 +17,26 @@
   </header>
   <main class="wrapper">
     <script>
+      const land = prompt("Bitte ein Land eingeben:");
+      let stadt;
 
+      switch(land) {
+        case "Italien":
+          stadt = "Rom";
+          break;
+        case "England":
+        case "Wales":
+        case "Schottland":
+          stadt = "London";
+          break;
+        case "Deutschland":
+          stadt = "Berlin";
+          break;
+        default:
+          stadt = "Nicht bekannt";
+      }
+
+      document.write("Hauptstadt von " + land + ": " + stadt);
 
     /**
      * ! Übungen
