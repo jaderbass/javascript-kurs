@@ -17,7 +17,17 @@
   <main class="wrapper">
     <p>
       <script>
-      
+        let wahl = window.confirm("Sind Sie das erste mal hier?");
+
+        if(wahl === true) {
+          alert("Sie haben die Frage mit OK beantwortet.");
+        } else {
+          alert("Sie haben die Frage mit ABBRECHEN beantwortet.");
+        }
+
+        const eingabe = prompt("Eingabe:\nBitte gib etwas ein!", "Hier");
+
+        document.write("Ihre Eingabe:<br>" + eingabe + "<br>Vielen Dank!");
       </script>
     </p>
   </main>
