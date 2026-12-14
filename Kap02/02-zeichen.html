@@ -18,8 +18,25 @@
   <main class="wrapper">
     <p>
       <script>
+        let halloText; // Deklaration
+        halloText = "Hallo Welt!" // Wertzuweisung (Initialisierung)
+        document.write("String: " + halloText + "<br>"); // Ausgabe
+        halloText = "Guten Tag!"; // Wert wird überschrieben
+        document.write("String: " + halloText + "<br>");
 
-    </script>
+        let text2 = "Deklaration und Wertzuweisung in einem Schritt";
+        document.write("Text: " + text2 + "<br>");
+        
+        let text3 = 'Mit einfachen Hochkommata.';
+        document.write("Text: " + text3 + "<br>");
+        
+        let text4 = `Mit Backticks.`;
+        document.write("Text: " + text4 + "<br>");
+
+        // Interpolation von Variablen funktioniert ausschließlich mit Backticks
+        document.write(`Der Inhalt von halloText: ${halloText}`);
+
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
