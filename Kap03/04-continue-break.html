@@ -21,16 +21,45 @@
     <p>
       <script>
 
+        let count = 0;
+        for(let i = 0; i < 5; i++) {
+          if(i === 2) {
+            continue; //springe zum nächsten Durchlauf
+          }
+          document.write(`i: ${i}; Ausgabe: ${++count}<br>`);
+        }
 
-    </script>
+      </script>
+    </p>
+    <p>
+      <script>
+
+        let z = 5;
+        for(let i = -3; i < 4; i++) {
+          if(i === 0) {
+            continue; //springe zum nächsten Durchlauf
+          }
+          let erg = z / i;
+          document.write(`${erg}<br>`);
+        }
+
+      </script>
     </p>
     <h3>break</h3>
 
     <p>
       <script>
 
+        let i = 0;
+        count = 0;
 
-    </script>
+        while(i < 5) {
+          if(i === 2) break; //Abbruch der Durchläufe
+          document.write(`i: ${i}; Ausgabe: #${++count}<br>`);
+          i++;
+        }
+
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung Tabelle</title>
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Übung 1.6: Tabelle mit <code>for</code>-Schleifen</h1>
+    </div>
+  </header>
+  <main class="wrapper" style="overflow:scroll;">
+    <table>
+      <script>
+        for (let i = 1; i <= 5; i++) {
+          document.write("<tr>");
+
+          for (let j = 1; j <= 15; j++) {
+            document.write("<td>");
+            document.write(i * j);
+            document.write("</td>");
+          }
+          
+          document.write("</tr>");
+        }
+      </script>
+    </table>
+  </main>
+</body>
+
+</html>
