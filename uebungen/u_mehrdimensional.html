@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <title>Übung, mehrdim. Feld</title>
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1><span class="muted">Übung 1.16:</span> 2D-Matrix Maximum ermitteln und Position ausgeben</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <p>
+      <script>
+        const za = [];
+        const rows = 3;
+        const cols = 5;
+    
+        for (let i = 0; i < rows; i++){
+          za[i] = [];
+        }
+        /* Tabelle mit Spaltennummern */
+        document.write("Feld: ");
+        document.write("<table><tr><td>&nbsp;</td>");
+    
+        for (let k = 0; k < cols; k++){
+          document.write("<td>" + k + "</td>");
+        }
+    
+        document.write("</tr>");
+        /* Zeilen mit Zeilennummern und Werten */
+        for (let i = 0; i < rows; i++) {
+          document.write("<tr><td>" + i + "</td>");
+          for (let k = 0; k < cols; k++) {
+            za[i][k] = Math.floor(Math.random() * 10 + 20);
+            document.write("<td>" + za[i][k] + "</td>");
+          }
+          document.write("</tr>");
+        }
+        document.write("</table>");
+        document.write("<br>");
+        /* Maximum ermitteln und ausgeben */
+        let mx = za[0][0];
+        for (let i = 0; i < za.length; i++){
+          for (let k = 0; k < za[i].length; k++){
+            if (za[i][k] > mx){
+              mx = za[i][k];
+            }
+          }
+        }
+        document.write("Maximum: " + mx + "<br>");
+        /* Position(en) des Maximums ermitteln und ausgeben */
+        document.write("Position(en) des Maximums: ");
+        for (let i = 0; i < za.length; i++){
+          for (let k = 0; k < za[i].length; k++){
+            if (za[i][k] == mx){
+              document.write(i + "/" + k + " ");
+            }
+          }
+        }
+      </script>
+    </p>
+  </main>
+</body>
+
+</html>
