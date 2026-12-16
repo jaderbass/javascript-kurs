@@ -42,62 +42,101 @@
     const rgb = [255, 128, 64];
 
     // klassisch
-    
+    // const red = rgb[0];
+    // const green = rgb[1];
+    // const blue = rgb[2];
 
     /* mit Destrukturierung */
+    const [red, green, blue] = rgb;
     
-    
+    console.log(red, green, blue);
 
     // Mit Überspringen von Werten
     const user = ["Anna", "Müller", 32];
 
-    
+    const [firstName, , age] = user;
+
+    console.log(firstName, age);
 
     // Mit Default-Werten
     const coords = [10];
 
-    
+    const [x = 0, y = 0] = coords;
+
+    console.log(x, y);
 
     // ---------------------------
     // 2. Objekt-Destrukturierung
     // ---------------------------
-    // console.log("\n***** 2. Objekt-Destrukturierung *****");
+    console.log("\n***** 2. Objekt-Destrukturierung *****");
 
+    const product = {
+      id: 101,
+      title: "Kletterseil",
+      price: 129.99,
+      inStock: true
+    };
 
     // klassisch
+    const title = product.title;
+    const price = product.price;
+
+    console.log(title, price);
 
     // Destrukturiert
     const { title: name, price: cost } = product;
-
+    console.log( name, cost);
   
-
     // Mit Default-Wert
-  
+    const { title: t, discount = 0 } = product;
+    console.log(t, discount);
     
 
     // ---------------------------
     // 3. Destrukturierung in Funktionsparametern
     // ---------------------------
-    // console.log("\n***** 3. Destrukturierung in Funktionsparametern *****");
+    console.log("\n***** 3. Destrukturierung in Funktionsparametern *****");
 
+    function printProduct({ title, price, inStock }) {
+      console.log(`${title} -- ${price} € (${inStock ? "verfügbar" : "nicht verfügbar"})`);
+    }
 
+    printProduct(product);
 
     // ---------------------------
     // 4. Kombination: Array + Objekt
     // ---------------------------
-    // console.log("\n***** 4. Kombination: Array + Objekt *****");
+    console.log("\n***** 4. Kombination: Array + Objekt *****");
 
     // Nur den ersten User ziehen
     
+    const users = [
+      { id: 1, name: "Anna", role: "admin" },
+      { id: 2, name: "Ben", role: "user" },
+    ];
 
+    // Nur den ersten User ziehen
+    const [{ name: adminName }] = users;
+
+    console.log("Admin:", adminName);
 
 
     // ---------------------------
     // 5. Typischer Praxisfall: Rückgabewerte
     // ---------------------------
-    // console.log("\n***** 5. Typischer Praxisfall: Rückgabewerte *****");
+    console.log("\n***** 5. Typischer Praxisfall: Rückgabewerte *****");
 
-   
+    function getStats() {
+      return {
+        visits: 120,
+        sales: 7,
+        conversionRate: 0.058,
+      };
+    }
+
+    const { visits, conversionRate, sales } = getStats();
+
+    console.log(visits, sales, conversionRate);
     
 
     // ---------------------------

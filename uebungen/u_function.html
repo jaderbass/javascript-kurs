@@ -18,9 +18,9 @@
     <p>
       <script>
         function mittelwert(z1, z2, z3) {
-          document.write("Der Mittelwert von ", z1, ", ", z2, ", ", z3, " ist ", (z1 + z2 + z3) / arguments.length);
+          return `Der Mittelwert von ${z1}, ${z2}, ${z3} ist ${(z1 + z2 + z3) / arguments.length}`;
         }
-        mittelwert(2.4, -3.6, 7.5);
+        document.write(mittelwert(2.4, -3.6, 7.5));
       </script>
     </p>
   </main>
