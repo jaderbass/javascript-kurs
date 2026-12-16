@@ -18,6 +18,7 @@
       <script>
         const za = [];
         const colsCount = 15;
+        
         /* Tabelle mit Feld */
         document.write("Feld: ");
         document.write("<table><tr>");
@@ -33,15 +34,20 @@
         document.write("<br>");
         /* Maximum ermitteln und ausgeben */
         let mx = za[0];
-        for (let i = 0; i < za.length; i++)
-          if (za[i] > mx)
+        for (let i = 0; i < za.length; i++){
+          if (za[i] > mx){
             mx = za[i];
+          }
+        }
         document.write("Maximum: " + mx + "<br>");
+
         /* Position(en) des Maximums ermitteln und ausgeben */
         document.write("Position(en) des Maximums: ");
-        for (let i = 0; i < za.length; i++)
-          if (za[i] == mx)
+        for (let i = 0; i < za.length; i++){
+          if (za[i] == mx){
             document.write(i + " ");
+          }
+        }
         document.write("<br>");
       </script>
     </p>
