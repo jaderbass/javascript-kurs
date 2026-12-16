@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung Funktion</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/kurs-navigation.css">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <script>
+    function summe_und_mittelwert(z1, z2, z3) {
+      let sum = z1 + z2 + z3;
+      let mw = sum / 3;
+      return [sum, mw];
+    }
+  </script>
+</head>
+
+<body>
+  <h1>Summe und Mittelwert</h1>
+  <p id="ausgabe"></p>
+  <script>
+    let zahl1 = parseFloat(prompt("Bitte eine Zahl eingeben!", 2.4));
+    let zahl2 = parseFloat(prompt("Bitte eine weitere Zahl eingeben!", -3.6));
+    let zahl3 = parseFloat(prompt("Bitte noch eine weitere Zahl eingeben!", 7.5));
+    let output = document.querySelector("#ausgabe");
+    let summe = 0, mittelwert = 0;
+
+    [summe, mittelwert] = summe_und_mittelwert(zahl1, zahl2, zahl3);
+    output.innerHTML  = "Die Summe von <code><b>" + zahl1 + "</b></code>, <code><b>" + zahl2 + "</b></code> und <code><b>" + zahl3 + "</b></code> ist <code><b>" + summe + "</b></code>";
+    output.innerHTML += "<br>Der Mittelwert von <code><b>" + zahl1 + "</b></code>, <code><b>" + zahl2 + "</b></code> und <code><b>" + zahl3 + "</b></code> ist <code><b>" + mittelwert + "</b></code>";
+  </script>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
