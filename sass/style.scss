@@ -1,3 +1,4 @@
+@use "sass:color";
 /* ? === Variables === */
 
 :root {
@@ -11,6 +12,7 @@ $success-color: #419941;
 $light: #edefee;
 $code-color: #2F5496;
 $bg-opacity: 0.05;
+$muted: color.scale($text-color, $lightness: 15%) !important;
 
 $border-color: #dee2e6;
 $border-radius: 0.375rem;
@@ -258,6 +260,10 @@ input[type="radio"] {
     width: 24px;
     height: auto;
   }
+}
+
+.muted {
+  color: $muted;
 }
 
 #pu_del {

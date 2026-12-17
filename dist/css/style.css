@@ -258,6 +258,10 @@ input[type=radio] {
   height: auto;
 }
 
+.muted {
+  color: rgb(95.03, 93.568, 87.72) !important;
+}
+
 #pu_del {
   position: absolute;
   width: 329px;
