@@ -29,18 +29,34 @@
 
     console.info("\n***** Kontrolle, ob die Eigenschaften existieren ***** ");
 
+    // auf Eigenschaft prüfen
+    if(kd.name) {
+      console.info('Die Eigenschaft "name" im Objekt "Kunde" existiert');
+    }
+
+    console.info("\n***** Objekteigenschaften auslesen mit \"for...in...\" ***** ");
+
+    for(eigenschaft in kd) {
+      console.log(`Name der Eigenschaft: ${eigenschaft}, Wert: ${kd[eigenschaft]}.`);
+    }
 
 
-    // console.info("\n***** Objekteigenschaften auslesen mit \"for...in...\" ***** ");
+    console.info("\n***** Objekteigenschaften suchen mit \"in\" ***** ");
 
+    if("alter" in kd) {
+      console.info('Das Kunde-Objekt in der Konstante "kd" besitzt die Eigenschaft "alter".');
+    }
+    if("haarschnitt" in kd) {
+      console.info('Das Kunde-Objekt in der Konstante "kd" besitzt die Eigenschaft "haarschnitt".');
+    } else {
+      console.info('Das Kunde-Objekt in der Konstante "kd" besitzt keine Eigenschaft "haarschnitt".');
+    }
 
-    // console.info("\n***** Objekteigenschaften suchen mit \"in\" ***** ");
+    console.info("\n***** Objetinstanz kontrollieren mit \"instanceof\" ***** ");
 
-
-
-    // console.info("\n***** Objetinstanz kontrollieren mit \"instanceof\" ***** ");
-
-
+    if( kd instanceof Kunde ) {
+      console.info('"kd" ist eine Instanz der Klasse "Kunde".');
+    }
     
     
   </script>

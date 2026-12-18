@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 5, Übungen</title>
+  <link rel="stylesheet" href="../css/kurs-navigation.css">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <script src="js/Raumschiff.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1><span class="muted">Übung Kap 05</span>: Objekte erzeugen, auslesen, Methoden ausgeben</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <h2>Und es bewegt sich doch!</h2>
+    <h3>Methode <code>zurueck()</code> implementieren</h3>
+    <p>
+      Das Raumschiff ist von der Erde gestartet:<br>
+      <script>
+        const enterprise = new Raumschiff("U.S.S. Enterprise", "NCC-1701");
+        document.write(enterprise.setEntfernen(50));
+        document.write(enterprise.setEntfernen(100));
+        document.write(enterprise.setZurueck(50));
+        document.write(enterprise.setZurueck(100));
+        document.write(enterprise.setZurueck(50));
+      </script>
+    </p>
+    <h2>Alle Eigenschaften des Objektes
+      <script>document.write(enterprise.name); </script>
+    </h2>
+    <p>
+      <script>
+        for (eig in enterprise) {
+          document.write(`${eig}<br>`);
+        }
+      </script>
+    </p>
+    <h2>Objekt-Methode mehrfach aufrufen</h2>
+    <p>
+      <script>
+        const voyager = new Raumschiff("Voyager", "NCC-74656");
+        for (let i = 0; i < 20; i++) {
+          document.write(voyager.setEntfernen(20));
+        }
+      </script>
+    </p>
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

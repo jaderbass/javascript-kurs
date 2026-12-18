@@ -19,9 +19,49 @@
     <p>
       <script>
 
+        class Raumschiff {
+
+          // Konstruktor-Methode liefert Initialwerte für bestimmte Eigenschaften
+          constructor(name, modell, kapitaen) {
+            this.name = name;
+            this.modell = modell;
+            this.kapitaen = kapitaen;
+            this.entfernung = 0;
+          }
+
+          setEntfernung(lichtjahre) {
+            this.entfernung += lichtjahre;
+            return `${this.name} => aktuelle Reise: ${lichtjahre} Lichtjahre -> Entfernung: ${this.entfernung} Lichtjahre<br>`;
+          }
+
+        }
+
+        class Person {
+          constructor(name, vorname, lebensform) {
+            this.name = name;
+            this.vorname = vorname;
+            this.lebensform = lebensform;
+          }
+        }
+
+        const k1 = new Person("Kirk", "James Tiberius", "Mensch");
+        const k2 = new Person("Janeway", "Kathryn", "Mensch");
+
+        const enterprise = new Raumschiff("U.S.S. Enterprise", "NCC-1701", k1);
+        const voyager = new Raumschiff("U.S.S. Voyager", "NCC-74656", k2);
+
+        document.write(enterprise.name, ", Modell: ", enterprise.modell);
+        document.write(" - Kapitän: ", enterprise.kapitaen.vorname, " ", enterprise.kapitaen.name, "<br>");
+        
+        document.write(voyager.name, ", Modell: ", voyager.modell);
+        document.write(" - Kapitän: ", voyager.kapitaen.vorname, " ", voyager.kapitaen.name, "<br><br>");
+
+        document.write(enterprise.setEntfernung(10));
+        document.write(voyager.setEntfernung(20));
+        document.write(enterprise.setEntfernung(110));
+        document.write(voyager.setEntfernung(120));
     
-    
-  </script>
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
