@@ -21,9 +21,32 @@
     <p>
       <script>
 
-	
+        // src- und alt-Attribut erzeugen und Wert zuweisen
+        const bildquelle = document.createAttribute("src");
+        bildquelle.nodeValue = "images/b1.jpg";
+
+        const alternativtext = document.createAttribute("alt");
+        alternativtext.nodeValue = "Am Fluss";
+
+        // Bild-Element erzeugen
+        let bild = document.createElement("img");
+
+        // dem Bildelement die Attributknoten zuweisen
+        bild.setAttributeNode(bildquelle);
+        bild.setAttributeNode(alternativtext);
+
+        // Element- und Textknoten erzeugen
+        const u2 = document.createElement("h2");
+        const text = document.createTextNode("Erstellen von Knoten mit Methoden des DOM");
+
+        // Der Überschrift den Textknoten als Kind-Element hinzufügen
+        u2.appendChild(text);
+
+        // Beide Elemente dem Dokument anhängen
+        document.querySelector("main").appendChild(u2);
+        document.querySelector("main").appendChild(bild);
     
-  </script>
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
