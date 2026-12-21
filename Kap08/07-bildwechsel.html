@@ -20,12 +20,22 @@
     <h2>Ergebnisabfragen</h2>
     <h3><code>onmouseover</code> und <code>onmouseout</code></h3>
 
-    <img src="images/b1.jpg" alt="Grafikwechsel" title="Grafikwechsel (title)" id="b1">
+    <img alt="Grafikwechsel" title="Grafikwechsel (title)" id="b1">
     <p>
       <script>
 
+        document.images[0].src = "images/b3.jpg";
 
-  </script>
+        const b = document.getElementById("b1");
+
+        b.onmouseover = function() {
+          b.src = "images/b1.jpg";
+        }
+        b.onmouseout = function() {
+          b.src = "images/b2.jpg";
+        }
+
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
