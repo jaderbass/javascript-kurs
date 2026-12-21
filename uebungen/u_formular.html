@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung 1.11: Summe berechnen · JavaScript</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/kurs-praxis.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <p>JavaScript · Kapitel 8, Übung 1.11</p>
+      <h1>Summe berechnen</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <h2>Musterlösung</h2>
+    <p>Trage in jedes Formularfeld eine Zahl ein.</p>
+
+    <div class="zeile">
+      <div class="feld">
+        <label for="zahl1">Erste Zahl</label>
+        <input type="number" id="zahl1" value="-7.5">
+      </div>
+      <div class="feld">
+        <label for="zahl2">Zweite Zahl</label>
+        <input type="number" id="zahl2" value="18.2">
+      </div>
+    </div>
+    <button id="rechnen" type="button">Rechnen</button>
+
+    <pre id="antwort" role="status"></pre>
+
+    <script>
+      const button = document.querySelector("#rechnen");
+      const zahl1 = document.querySelector("#zahl1");
+      const zahl2 = document.querySelector("#zahl2");
+      const antwort = document.querySelector("#antwort");
+
+      button.addEventListener("click", () => {
+        antwort.textContent = Number(zahl1.value) + Number(zahl2.value) ;
+      });
+    </script>
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
