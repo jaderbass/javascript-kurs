@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benutzernamen generieren</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/kurs-navigation.css">
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Benutzernamen generieren</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <h2>Musterlösung</h2>
+    <script>
+      const name = "Thomas Schneider";
+      const personalnummer = "42";
+
+      // Namen zerlegen und die Bestandteile aus dem Array auslesen
+      const namen = name.split(" ");
+      const vorname = namen[0];
+      const nachname = namen[1];
+
+      // Personalnummer formatieren und Benutzernamen zusammensetzen
+      const nummer = personalnummer.padStart(4, "0");
+      const initiale = vorname.charAt(0).toLowerCase();
+      const benutzername = initiale.concat(nachname.toLowerCase(), nummer);
+
+      document.write(`Vorname: ${vorname}<br>`);
+      document.write(`Nachname: ${nachname}<br>`);
+      document.write(`Personalnummer: ${nummer}<br>`);
+      document.write(`Benutzername: ${benutzername}<br>`);
+      document.write(`Länge des Benutzernamens: ${benutzername.length} Zeichen`);
+    </script>
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

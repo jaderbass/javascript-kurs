@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dateinamen analysieren</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/kurs-navigation.css">
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Dateinamen analysieren</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <h2>Musterlösung</h2>
+    <script>
+      const dateiname = "Urlaub.Sommer.2026.JPG";
+
+      // Positionen der Punkte ermitteln (Indizes beginnen bei 0)
+      const ersterPunkt = dateiname.indexOf(".");
+      const letzterPunkt = dateiname.lastIndexOf(".");
+
+      document.write(`Dateiname: ${dateiname}<br>`);
+      document.write(`Anzahl der Zeichen: ${dateiname.length}<br>`);
+      document.write(`Index des ersten Punktes: ${ersterPunkt}<br>`);
+      document.write(`Index des letzten Punktes: ${letzterPunkt}<br>`);
+
+      // Zusatzaufgabe: Fehlt eine Endung, wird keine Zerlegung vorgenommen.
+      // Auch ein abschließender Punkt oder ein reiner führender Punkt
+      // (z. B. ".gitignore") wird nicht als Dateiendung interpretiert.
+      if (letzterPunkt <= 0 || letzterPunkt === dateiname.length - 1) {
+        document.write(`Dateiname ohne Endung: ${dateiname}<br>`);
+        document.write("Keine Dateiendung vorhanden");
+      } else {
+        // Der letzte Punkt trennt den Namen von der Endung.
+        const nameOhneEndung = dateiname.slice(0, letzterPunkt);
+        const endung = dateiname.substring(letzterPunkt + 1).toLowerCase();
+
+        let dateityp;
+
+        switch (endung) {
+          case "jpg":
+          case "jpeg":
+          case "png":
+          case "webp":
+            dateityp = "Bilddatei";
+            break;
+
+          case "html":
+          case "htm":
+            dateityp = "HTML-Dokument";
+            break;
+
+          case "pdf":
+            dateityp = "PDF-Dokument";
+            break;
+
+          default:
+            dateityp = "Unbekannter Dateityp";
+        }
+
+        document.write(`Dateiname ohne Endung: ${nameOhneEndung}<br>`);
+        document.write(`Dateiendung: ${endung}<br>`);
+        document.write(`Dateityp: ${dateityp}`);
+      }
+    </script>
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

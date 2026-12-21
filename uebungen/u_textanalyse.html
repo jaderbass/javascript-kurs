@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Textanalyse</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/kurs-navigation.css">
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Textanalyse</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <h2>Musterlösung</h2>
+    <script>
+      const text = "JavaScript macht Spaß";
+
+      // Wörter in einem Array speichern
+      const woerter = text.split(" ");
+
+      // Längstes Wort finden; bei Gleichstand bleibt das erste erhalten.
+      let laengstesWort = woerter[0];
+
+      for (let i = 1; i < woerter.length; i++) {
+        if (woerter[i].length > laengstesWort.length) {
+          laengstesWort = woerter[i];
+        }
+      }
+
+      // Vokale unabhängig von der Groß- und Kleinschreibung zählen
+      const klein = text.toLowerCase();
+      let anzahlVokale = 0;
+
+      for (let i = 0; i < klein.length; i++) {
+        const zeichen = klein.charAt(i);
+
+        if ("aeiou".indexOf(zeichen) !== -1) {
+          anzahlVokale++;
+        }
+      }
+
+      // Text Zeichen für Zeichen rückwärts durchlaufen
+      let rueckwaerts = "";
+
+      for (let i = text.length - 1; i >= 0; i--) {
+        rueckwaerts += text.charAt(i);
+      }
+
+      document.write(`Text: ${text}<br>`);
+      document.write(`Anzahl der Zeichen: ${text.length}<br>`);
+      document.write(`Anzahl der Wörter: ${woerter.length}<br>`);
+      document.write(`Erstes Zeichen: ${text.charAt(0)}<br>`);
+      document.write(`Letztes Zeichen: ${text.slice(-1)}<br>`);
+      document.write(`Längstes Wort: ${laengstesWort}<br>`);
+      document.write(`Anzahl der Vokale: ${anzahlVokale}<br>`);
+      document.write(`Großbuchstaben: ${text.toUpperCase()}<br>`);
+      document.write(`Kleinbuchstaben: ${klein}<br>`);
+      document.write(`Rückwärts: ${rueckwaerts}`);
+
+      // Zusatzaufgabe: UTF-16-Zeichencodes tabellarisch ausgeben
+      let tabelle = "<h2>Zeichencodes</h2>";
+      tabelle += "<table>";
+      tabelle += "<thead><tr><th>Index</th><th>Zeichen</th>";
+      tabelle += "<th>Zeichencode</th></tr></thead><tbody>";
+
+      for (let i = 0; i < text.length; i++) {
+        const zeichen = text.charAt(i);
+        const anzeige = zeichen === " " ? "Leerzeichen" : zeichen;
+
+        tabelle += `<tr><td>${i}</td><td>${anzeige}</td>`;
+        tabelle += `<td>${text.charCodeAt(i)}</td></tr>`;
+      }
+
+      tabelle += "</tbody></table>";
+      document.write(tabelle);
+    </script>
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
