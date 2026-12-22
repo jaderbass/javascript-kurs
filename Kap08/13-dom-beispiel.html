@@ -6,29 +6,22 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOM-Beispiel</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.min.css">
   <link rel="stylesheet" href="../css/kurs-praxis.css">
 </head>
 
-<body id="page">
+<body>
   <header class="site-header">
     <div class="wrapper">
       <p>JavaScript · Kapitel 8</p>
       <h1>DOM-Beispiel</h1>
     </div>
   </header>
-  <main class="wrapper">
-    <section class="content-box">
-      <h2>Hinweis</h2>
-      <div>
-        Öffne die Entwicklerwerkzeuge mit <strong>F12</strong> und wechsle in den Reiter
-        <strong>Konsole</strong>, um die Ausgabe zu sehen.
-      </div>
-    </section>
-    <h2>DOM - Beispiel</h2>
+
+  <main id="page" class="wrapper">
     <p style="font-family: Tahoma;">Erster Absatz</p>
-    <div id="wrapper">
+    <div id="content">
       <p>
         Zweiter Absatz mit
         <span style="font-weight:bold;">
@@ -42,9 +35,11 @@
         einem Link
       </a>
     </p>
-    <script>
-    const abs1 = document.getElementsByTagName("p");
-    const abs2 = document.querySelectorAll("p");
+  </main>
+
+  <script>
+    const abs1 = document.getElementsByTagName("main p");
+    const abs2 = document.querySelectorAll("main p");
 
     console.log(abs1);
     console.log(abs2);
@@ -52,14 +47,15 @@
     let ausgabe = "";
 
     for (let i = 0; i < abs2.length; i++) {
-      ausgabe += "Inhalt: "         + abs2[i].firstChild.nodeValue + "\n";
+      ausgabe += "Inhalt: " + abs2[i].firstChild.nodeValue + "\n";
       ausgabe += "Attribut style: " + abs2[i].getAttribute("style") + "\n";
-      ausgabe += "Eltern-Element: " + abs2[i].parentElement.getAttribute("id") + "\n\n";
+      ausgabe += "Eltern-Element-ID mit parentElement: " + abs2[i].parentElement.getAttribute("id") + "\n";
+      ausgabe += "Eltern-Element-ID mit closest(): " + abs2[i].closest("body, div").getAttribute("id") + "\n\n";
+      ausgabe += "---------------\n\n";
     }
 
     console.log(ausgabe);
   </script>
-  </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
 

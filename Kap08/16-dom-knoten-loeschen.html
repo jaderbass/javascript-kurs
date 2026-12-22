@@ -6,18 +6,20 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOM - Knoten löschen</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.min.css">
   <link rel="stylesheet" href="../css/kurs-praxis.css">
   <script>
-    function knotenLoeschen() {
+    function knotenLoeschen(event) {
       const absatz = document.querySelector("#idAbsatz2");
-      // document.querySelector(".wrapper").removeChild(absatz);
-      absatz.parentElement.removeChild(absatz);
+      document.querySelector("main").removeChild(absatz);
+      idKnoten.disabled = true;
     }
-    function attributLoeschen() {
+    function attributLoeschen(event) {
       const absatz = document.querySelector("#idAbsatz3");
       absatz.removeAttribute("style");
+      idAttribut.disabled = true;
+      idKnoten.disabled = false;
     }
   </script>
 </head>
@@ -26,24 +28,30 @@
   <header class="site-header">
     <div class="wrapper">
       <p>JavaScript · Kapitel 8</p>
-      <h1>DOM - Knoten löschen</h1>
+      <h1>DOM-Knoten löschen</h1>
     </div>
   </header>
   <main class="wrapper">
-    <div class="wrapper">
-      <p id="idAbsatz1">erster Absatz</p>
-      <p id="idAbsatz2">zweiter Absatz</p>
-      <p id="idAbsatz3" style="font-weight:bold;">dritter Absatz</p>
-      <p>
-        <button id="idKnoten">Knoten löschen</button>
-        <button id="idAttribut">Attribut löschen</button>
-      </p>
+    
+    <div class="zeile">
+      <button id="idAttribut">1. Attribut löschen</button>
+      <button id="idKnoten" disabled>2. Knoten löschen</button>
     </div>
-    <script>
-    document.querySelector("#idKnoten").addEventListener("click", knotenLoeschen);
-    document.querySelector("#idAttribut").addEventListener("click", attributLoeschen);
-  </script>
+
+    <p id="idAbsatz1">erster Absatz</p>
+    <p id="idAbsatz2">zweiter Absatz</p>
+    <p id="idAbsatz3" style="font-weight:bold;">dritter Absatz</p>
+    
   </main>
+
+
+  <script>
+    const idKnoten = document.querySelector("#idKnoten");
+    const idAttribut = document.querySelector("#idAttribut");
+
+    idKnoten.addEventListener("click", knotenLoeschen);
+    idAttribut.addEventListener("click", attributLoeschen);
+  </script>
   <script src="../js/kurs-navigation.js"></script>
 </body>
 
