@@ -12,24 +12,29 @@
   <script>
     function anhaengen() {
       // Text- und Elementknoten erzeugen
-      
+      const text = document.createTextNode("Angehängt");
+      const absatz = document.createElement("p");
 
       // Textknoten an Elementknoten als Kindknoten anhängen
-      
+      absatz.appendChild(text);
+      absatz.setAttribute("style", "font-weight:bold");
 
       // Erzeugte HTML-Struktur der bestehenden Struktur hinzufügen
-      
+      document.querySelector("main.wrapper").appendChild(absatz);
 
     }
 
     function einschieben() {
       // Text- und Elementknoten erzeugen
-      
+      const text = document.createTextNode("Eingeschoben");
+      const absatz = document.createElement("p");
+
       // Textknoten an Elementknoten als Kindknoten anhängen
-      
+      absatz.appendChild(text);
+      absatz.setAttribute("style", "font-style:italic;");
 
       // Erzeugte HTML-Struktur der bestehenden Struktur einschieben
-      
+      document.querySelector("main.wrapper").insertBefore(absatz, document.querySelector("#idAbsatz2"));
     }
   </script>
 </head>
@@ -42,17 +47,15 @@
     </div>
   </header>
   <main class="wrapper">
-    <div class="wrapper">
-      <p id="idAbsatz1">1. Absatz</p>
-      <p id="idAbsatz2">2. Absatz</p>
-      <p id="idAbsatz3">3. Absatz</p>
-      <button id="idAnhaengen">Anhängen</button>
-      <button id="idEinschieben">Einschieben</button>
-    </div>
+    <p id="idAbsatz1">1. Absatz</p>
+    <p id="idAbsatz2">2. Absatz</p>
+    <p id="idAbsatz3">3. Absatz</p>
+    <button id="idAnhaengen">Anhängen</button>
+    <button id="idEinschieben">Einschieben</button>
     <script>
-    document.querySelector("#idAnhaengen").addEventListener("click", anhaengen);
-    document.querySelector("#idEinschieben").addEventListener("click", einschieben);
-  </script>
+      document.querySelector("#idAnhaengen").addEventListener("click", anhaengen);
+      document.querySelector("#idEinschieben").addEventListener("click", einschieben);
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>

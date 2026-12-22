@@ -48,17 +48,19 @@
       <button id="loesung" data-on="einblenden" data-off="ausblenden"></button>
     </div>
     <script>
-    document.querySelector("#loesung").addEventListener("click", () => {
-      document.querySelector("body").classList.toggle("spoil");
-    });
+      document.querySelector("#loesung").addEventListener("click", (event) => {
+        document.querySelector("body").classList.toggle("spoil");
 
-    document.querySelector("button").style.borderColor = "orange";
+        console.log(event.target.dataset.off);
+      });
 
-    /**
-     * ! Übungen
-     * ? Kap07, Kap08, Erweiterung der Übung 8
-     */
-  </script>
+      document.querySelector("button").style.borderColor = "orange";
+
+      /**
+       * ! Übungen
+       * ? Kap07, Kap08, Erweiterung der Übung 8
+       */
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
