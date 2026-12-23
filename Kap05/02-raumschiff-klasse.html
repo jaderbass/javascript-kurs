@@ -22,7 +22,7 @@
         class Raumschiff {
 
           // Konstruktor-Methode liefert Initialwerte für bestimmte Eigenschaften
-          constructor(name, modell, kapitaen) {
+          constructor (name, modell, kapitaen) {
             this.name = name;
             this.modell = modell;
             this.kapitaen = kapitaen;
@@ -31,9 +31,8 @@
 
           setEntfernung(lichtjahre) {
             this.entfernung += lichtjahre;
-            return `${this.name} => aktuelle Reise: ${lichtjahre} Lichtjahre -> Entfernung: ${this.entfernung} Lichtjahre<br>`;
+            return `${this.name} ist jetzt ${this.entfernung} Lichtjahre von der Erde entfernt.<br>`;
           }
-
         }
 
         class Person {
@@ -44,22 +43,22 @@
           }
         }
 
+        // Objekte erzeugen
         const k1 = new Person("Kirk", "James Tiberius", "Mensch");
         const k2 = new Person("Janeway", "Kathryn", "Mensch");
 
-        const enterprise = new Raumschiff("U.S.S. Enterprise", "NCC-1701", k1);
-        const voyager = new Raumschiff("U.S.S. Voyager", "NCC-74656", k2);
+        const enterprise = new Raumschiff("Enterprise", "NCC-1701-D", k1);
+        const voyager = new Raumschiff("Voyager", "NCC-74656", k2);
 
-        document.write(enterprise.name, ", Modell: ", enterprise.modell);
+        document.write(enterprise.name, ", Modell: ", enterprise.modell, "<br>");
         document.write(" - Kapitän: ", enterprise.kapitaen.vorname, " ", enterprise.kapitaen.name, "<br>");
         
-        document.write(voyager.name, ", Modell: ", voyager.modell);
-        document.write(" - Kapitän: ", voyager.kapitaen.vorname, " ", voyager.kapitaen.name, "<br><br>");
+        document.write(voyager.name, ", Modell: ", voyager.modell, "<br>");
+        document.write(" - Kapitän: ", voyager.kapitaen.vorname, " ", voyager.kapitaen.name, "<br>");
 
-        document.write(enterprise.setEntfernung(10));
-        document.write(voyager.setEntfernung(20));
-        document.write(enterprise.setEntfernung(110));
-        document.write(voyager.setEntfernung(120));
+        document.write(enterprise.setEntfernung(5));
+        document.write(voyager.setEntfernung(10));
+        document.write(voyager.setEntfernung(25));
     
       </script>
     </p>

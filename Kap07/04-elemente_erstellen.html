@@ -29,22 +29,22 @@
         alternativtext.nodeValue = "Am Fluss";
 
         // Bild-Element erzeugen
-        let bild = document.createElement("img");
+        const b1 = document.createElement("img");
 
         // dem Bildelement die Attributknoten zuweisen
-        bild.setAttributeNode(bildquelle);
-        bild.setAttributeNode(alternativtext);
+        b1.setAttributeNode(bildquelle);
+        b1.setAttributeNode(alternativtext);
 
         // Element- und Textknoten erzeugen
-        const u2 = document.createElement("h2");
+        const u3 = document.createElement("h3");
         const text = document.createTextNode("Erstellen von Knoten mit Methoden des DOM");
 
         // Der Überschrift den Textknoten als Kind-Element hinzufügen
-        u2.appendChild(text);
+        u3.appendChild(text);
 
         // Beide Elemente dem Dokument anhängen
-        document.querySelector("main").appendChild(u2);
-        document.querySelector("main").appendChild(bild);
+        document.querySelector("main").appendChild(u3);
+        document.querySelector("main").appendChild(b1);
     
       </script>
     </p>

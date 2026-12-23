@@ -1,4 +1,4 @@
-"use strict";
+"use scrict";
 
 class Mitarbeiter extends Person {
   constructor(name, alter, geschlecht, id) {
@@ -7,6 +7,6 @@ class Mitarbeiter extends Person {
   }
 
   toString() {
-    return super.toString() + ", Personalnummer: " + this.id + ".";
+    return `${super.toString()}, Personalnummer: ${this.id}.`;
   }
 }

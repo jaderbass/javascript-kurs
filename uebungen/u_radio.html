@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung 1.12: Grundrechenarten · JavaScript</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/kurs-praxis.css">
+  <style>
+    .zeile>div {
+      flex-basis: 0%;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <p>JavaScript · Kapitel 8, Übung 1.12</p>
+      <h1>Grundrechenarten mit Optionsfeldern</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <h2>Musterlösung</h2>
+    <p>Trage in jedes Formularfeld eine Zahl ein und wähle dann eine Rechenoperation.</p>
+
+    <div class="zeile">
+      <div class="feld">
+        <label for="zahl1">Erste Zahl</label>
+        <input type="number" id="zahl1" value="-7.5">
+      </div>
+      <div class="feld">
+        <label for="zahl2">Zweite Zahl</label>
+        <input type="number" id="zahl2" value="18.2">
+      </div>
+    </div>
+
+    <div class="zeile">
+      <div class="feld">
+        <input type="radio" name="op" id="add" checked>
+        <label for="add">Addition</label>
+      </div>
+      <div class="feld">
+        <input type="radio" name="op" id="sub">
+        <label for="sub">Subtraktion</label>
+      </div>
+      <div class="feld">
+        <input type="radio" name="op" id="mul">
+        <label for="mul">Multiplikation</label>
+      </div>
+      <div class="feld">
+        <input type="radio" name="op" id="div">
+        <label for="div">Division</label>
+      </div>
+    </div>
+    <button id="rechnen" type="button">Rechnen</button>
+
+    <pre id="antwort" role="status"></pre>
+
+    <script>
+      "use strict";
+
+      const button = document.querySelector("#rechnen");
+      const zahl1 = document.querySelector("#zahl1");
+      const zahl2 = document.querySelector("#zahl2");
+      const antwort = document.querySelector("#antwort");
+
+      // Objekt mit den vier Rechenoperationen
+      // Map mit Funktionen
+      const rechenarten = {
+        add: (a, b) => a + b,
+        sub: (a, b) => a - b,
+        mul: (a, b) => a * b,
+        div: (a, b) => a / b
+      };
+
+      button.addEventListener("click", () => {
+
+        // Speichert über die Pseudoklasse ':checked' 
+        // nur die ID des Radio-Buttons welcher aktiviert wurde.
+        const op = document.querySelector('input[name="op"]:checked');
+
+        // valueAsNumber kann bei Number-Feldern 
+        // als Alternative für Number(zahlX) verwendet werden.
+        // Ein weiterer Vorteil ist, dass valueAsNumber 
+        // bei einem leeren Felde NaN liefert 
+        // während Number(zahlX) 0 liefern würde.
+        const a = zahl1.valueAsNumber; 
+        const b = zahl2.valueAsNumber;
+
+        // leere Felder vermeiden
+        if (Number.isNaN(a) || Number.isNaN(b)) {
+          antwort.textContent = "Bitte beide Zahlen eingeben.";
+          return;
+        }
+
+        // Division durch 0 schützen
+        if (op.id === "div" && b === 0) {
+          antwort.textContent = "Division durch Null ist nicht möglich.";
+          return;
+        }
+
+        // Rechenoperation dynamisch auswählen und ausführen
+        const ergebnis = rechenarten[op.id](a, b);
+
+        // Ergebnis ausgeben
+        antwort.textContent = `Ergebnis: ${ergebnis}`;
+      });
+    </script>
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

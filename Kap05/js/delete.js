@@ -1,14 +1,22 @@
-const kd = new Kunde("Meier", "Frank", 24, "männlich");
+kd = new Kunde("Müller", "Manfred", 52, "männlich");
 
 console.log(kd.vorname);
 
+kd.haarfarbe = "blond";
+
+console.log(kd.haarfarbe);
 console.log(kd);
 
-// delete kd.vorname; // Eigenschaft wird entfernt
-// ! sehr kritisch, dies zu tun
+// delete kd.haarfarbe;
+// console.log(kd);
 
-// Besser: den Wert der Eigenschaft auf "undefined" zu setzen.
+// ! delete funktioniert, es wird aber davon abgeraten
 
-kd.vorname = undefined;
-
+// alternativer Weg
+kd.haarfarbe = undefined;
 console.log(kd);
+
+console.log(kd.haarfarbe);
+
+const kd2 = new Kunde("Sorglos", "Susi", 25, "weiblich", "braun");
+console.log(kd2);

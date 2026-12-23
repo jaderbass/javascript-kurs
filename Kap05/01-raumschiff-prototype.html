@@ -19,20 +19,19 @@
     <p>
       <script>
 
-        // Methode Protopyting
+        // Protopyting
         // die Funktion wirkt gleichzeitig als Konstruktor
         function Raumschiff(name, modell) {
           this.name = name;
           this.modell = modell;
           this.entfernung = 0; // Anfangsentfernung von der Erde in Lichtjahren
 
-          // Methoden hinzufügen
+          // Methoden erzeugen
           this.entfernen = function(lichtjahre) {
             this.entfernung += lichtjahre;
-            return `${this.name} ist jetzt ${this.entfernung} Lichjahre von der Erde entfernt.<br>`
+            return `${this.name} ist jetzt ${this.entfernung} Lichtjahre von der Erde entfernt.<br>`;
           }
         }
-
 
         // Objekte erzeugen
         const enterprise = new Raumschiff("Enterprise", "NCC-1701-D");
@@ -43,9 +42,8 @@
 
         document.write(enterprise.entfernen(5));
         document.write(voyager.entfernen(10));
-        document.write(voyager.entfernen(10));
+        document.write(voyager.entfernen(25));
         
-        document.write(enterprise.entfernen(25));
       </script>
     </p>
   </main>

@@ -18,7 +18,7 @@
     <div id="output"></div>
     <p id="time"></p>
     
-    <script type="text/javascript">
+    <script>
 
     function zeitVorbei()
     {
@@ -26,13 +26,13 @@
     }
     
     // ! Hier Script eintragen
-    window.setTimeout(() => {
+    window.setTimeout( () => {
       document.querySelector("#output").textContent = zeitVorbei();
     }, 5000);
 
     let i = 5;
     function countdown() {
-      if( i > 0 ) {
+      if(i > 0) {
         i--;
         document.querySelector("#output").textContent = i;
         setTimeout(countdown, 1000);
@@ -45,14 +45,12 @@
       const h = currentDate.getHours().toString().padStart(2, "0");
       const m = currentDate.getMinutes().toString().padStart(2, "0");
       const s = currentDate.getSeconds().toString().padStart(2, "0");
-
       return `${h}:${m}:${s}`;
     }
 
     window.setInterval(() => {
-      document.querySelector('#time').textContent = clock();
+      document.querySelector("#time").textContent = clock();
     }, 1000);
-  
   
   </script>
   </main>
